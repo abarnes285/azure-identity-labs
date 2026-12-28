@@ -14,20 +14,20 @@ Use the repository root in macOS Terminal (zsh) or Bash. Run the blocks individu
 
 ### Prerequisites
 
-- Git, Azure CLI 2.x, Terraform 1.17.x and standard Unix tools. The original run used Azure CLI 2.94.0 and Terraform 1.17.3. [version.tf](../version.tf) pins AzureRM 5.16.0. Keep the committed [lock file](../.terraform.lock.hcl).
+- Git, Azure CLI 2.x, Terraform 1.17.x and standard Unix tools. The original run used Azure CLI 2.94.0 and Terraform 1.17.3. [version.tf](../version.tf) pins AzureRM 5.16.0. Keep the committed [lock file](../.terraform.lock.hcl). The `lab-1.1` tag includes AzureRM package checksums for Linux and macOS on x64 and ARM64, plus Windows x64.
 - An active Azure public cloud subscription that permits Standard LRS StorageV2 in East US. The workstation must reach the Blob endpoint over HTTPS. Storage and transactions can incur charges. Check trial expiration, remaining credit and budget alerts before deploying. Alerts do not stop spending.
 - A human Entra user with permission to create and remove the resource group, storage account and containers and to read, create and delete role assignments at the relevant scopes. Subscription Owner in a dedicated sandbox is sufficient. Use delegated permissions where available. No pre-existing data grant should give this user access to `restricted`, including through a group or parent scope.
 - A **verifier** is a second user who already has read access to the synthetic blob in `restricted`. Storage Blob Data Reader there suffices. For an isolated lab without an existing verifier, see [Optional temporary verifier](#optional-temporary-verifier). Otherwise, leave the restricted download pending and continue the other tests.
 
-For a new deployment, clone the repository at the `lab-1` tag. The default branch also contains the Function App. Git checks out the tag in detached HEAD mode, which is expected for this exercise. For an existing deployment, keep the directory that contains your state and skip cloning.
+For a new deployment, clone the repository at the `lab-1.1` tag. The default branch also contains the Function App. Git checks out the tag in detached HEAD mode, which is expected for this exercise. For an existing deployment, keep the directory that contains your state and skip cloning.
 
 ```bash
-git clone --branch lab-1 https://github.com/abarnes285/azure-identity-labs.git
+git clone --branch lab-1.1 https://github.com/abarnes285/azure-identity-labs.git
 cd azure-identity-labs
 git describe --tags --exact-match
 ```
 
-Before deploying, confirm the last command printed `lab-1`. Never apply that tag against a state file that already includes Lab 2. Terraform would propose removing those additional resources.
+Before deploying, confirm the last command printed `lab-1.1`. Never apply that tag against a state file that already includes Lab 2. Terraform would propose removing those additional resources.
 
 Sign in as the operator if needed. Choose the sandbox subscription in the login prompt. Inspect the account locally before continuing. If already signed in, start at `az account show`. Keep account IDs, email addresses and tokens out of the repository.
 
