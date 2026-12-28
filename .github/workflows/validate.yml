@@ -26,7 +26,7 @@ jobs:
         run: |
           lab="$RUNNER_TEMP/lab-1"
           mkdir -p "$lab"
-          git archive refs/tags/lab-1 | tar -x -C "$lab"
+          git archive refs/tags/lab-1.1 | tar -x -C "$lab"
           cd "$lab"
           terraform fmt -check -recursive
           terraform init -input=false -backend=false -lockfile=readonly

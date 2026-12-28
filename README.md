@@ -42,7 +42,7 @@ These are the **Blob Storage responses**. The function itself returned HTTP 200 
 
 Use a dedicated Azure sandbox. Resources can incur charges. Both labs share local Terraform state, and a full teardown on `main` affects both labs.
 
-1. Start at the [Lab 1 tag](https://github.com/abarnes285/azure-identity-labs/tree/lab-1). Follow the [setup and access tests](docs/lab-1.md#1-identify-the-operator) with synthetic data.
+1. Start at the [Lab 1 tag, version 1.1](https://github.com/abarnes285/azure-identity-labs/tree/lab-1.1). Follow the [setup and access tests](docs/lab-1.md#1-identify-the-operator) with synthetic data.
 2. Keep the two test files and [switch to main](docs/lab-1.md#7-continue-to-lab-2) in the same directory. Follow [Lab 2](docs/lab-2.md#2-deploy-from-lab-1) to establish the baseline before granting Reader.
 3. [Revoke and restore the grant](docs/lab-2.md#4-change-only-the-reader-assignment). Confirm both reads after each change and review [cleanup scope](docs/lab-2.md#5-verify-restoration).
 
@@ -51,7 +51,7 @@ Use a dedicated Azure sandbox. Resources can incur charges. Both labs share loca
 
 ## Check the code without deploying
 
-The tables above reflect the original Azure runs. This version uses a Terraform [app setting](function-app.tf) called `LAB_DATA_STORAGE_ACCOUNT` so the function targets the reader’s own data account. The offline tests simulate identity and storage responses. The [validation workflow](.github/workflows/validate.yml) checks both Terraform configurations and runs the PowerShell tests without signing in to Azure.
+The tables above reflect the original Azure runs. This version uses a Terraform [app setting](function-app.tf) called `LAB_DATA_STORAGE_ACCOUNT` so the function targets the reader’s own data account. The offline tests simulate identity and storage responses. The [validation workflow](https://github.com/abarnes285/azure-identity-labs/actions/workflows/validate.yml) checks both Terraform configurations and runs the PowerShell tests without signing in to Azure.
 
 ```sh
 terraform fmt -check -recursive
