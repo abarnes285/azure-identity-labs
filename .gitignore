@@ -1,0 +1,46 @@
+# Downloaded Terraform providers and modules
+.terraform/
+
+# Local state and state-lock information
+*.tfstate
+*.tfstate.*
+.terraform.tfstate.lock.info
+
+# Saved plans: use the .tfplan extension
+*.tfplan
+tfplan
+
+# Local variable values and environment files
+*.tfvars
+*.tfvars.json
+.env
+.env.*
+
+# Terraform crash logs and local CLI configuration
+crash.log
+crash.*.log
+.terraformrc
+terraform.rc
+
+# macOS folder metadata
+.DS_Store
+
+# Local lab configuration, test data and deployment packages
+/verifier.tf
+*.tf.disabled
+*.tfstate.d/
+*.tfvars.*
+*.plan
+*.log
+*.pem
+*.pfx
+*.key
+*.zip
+local.settings.json
+.azure/
+.vscode/
+*.tfbackend
+override.tf
+*_override.tf
+override.tf.json
+*_override.tf.json
