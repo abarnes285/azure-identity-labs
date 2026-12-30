@@ -1,0 +1,29 @@
+// Run in Log Analytics (KQL mode). Replace both placeholders and the example UTC times.
+// Use successful role assignment delete and write events from the Activity Log.
+let LabDataAccount = "<data-storage-account>";
+let LabPrincipal = "<system-assigned-object-id>";
+let Revoked = datetime(2025-01-01T12:00:00Z);
+let Restored = datetime(2025-01-01T12:05:00Z);
+StorageBlobLogs
+| where Revoked < Restored and TimeGenerated >= Revoked and TimeGenerated <= Restored + 10m
+| where AccountName == LabDataAccount and OperationName == "GetBlob"
+| where ObjectKey == strcat("/", LabDataAccount, "/allowed/test.txt")
+| where RequesterObjectId =~ LabPrincipal
+| extend DuringRemoval = TimeGenerated < Restored,
+         ReadOK = StatusCode == "200",
+         PermissionDenied = StatusCode == "403" and StatusText == "AuthorizationPermissionMismatch"
+| summarize
+    SuccessfulReads = countif(DuringRemoval and ReadOK),
+    DeniedReads = countif(DuringRemoval and PermissionDenied),
+    OtherResults = countif(DuringRemoval and not(ReadOK or PermissionDenied)),
+    FirstDenial = minif(TimeGenerated, DuringRemoval and PermissionDenied),
+    LastSuccessBeforeRestore = maxif(TimeGenerated, DuringRemoval and ReadOK),
+    FirstRestoredRead = minif(TimeGenerated, TimeGenerated >= Restored and ReadOK)
+    by AccountName
+| project-away AccountName
+// No rows means no matching records. Missing event times leave the delays blank.
+| extend ToFirstDenial = FirstDenial - Revoked,
+         ToFirstRestoredRead = FirstRestoredRead - Restored,
+         SuccessAfterDenial = case(isnull(FirstDenial), "No denial observed",
+                                   LastSuccessBeforeRestore > FirstDenial, "Observed",
+                                   "None observed")

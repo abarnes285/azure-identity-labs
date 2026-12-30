@@ -31,10 +31,12 @@ jobs:
           terraform fmt -check -recursive
           terraform init -input=false -backend=false -lockfile=readonly
           terraform validate
-      - name: Validate both labs together
+      - name: Validate the current Terraform configuration
         run: |
           terraform fmt -check -recursive
           terraform init -input=false -backend=false -lockfile=readonly
           terraform validate
       - name: Test the function with simulated responses
         run: pwsh -NoProfile -NonInteractive -File tests/Test-BlobFunction.ps1
+      - name: Test the Lab 3 monitor with simulated responses
+        run: pwsh -NoProfile -NonInteractive -File tests/Test-BlobMonitor.ps1

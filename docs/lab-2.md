@@ -47,7 +47,7 @@ for provider in Microsoft.Storage Microsoft.ManagedIdentity Microsoft.Web; do
 done
 ```
 
-Expect each provider to be `Registered`. [Automatic registration](../providers.tf) is disabled. Resolve missing registrations or unexpected state before proceeding. The current Terraform root includes **both** labs. The deployed resources can incur Azure charges.
+Expect each provider to be `Registered`. [Automatic registration](../providers.tf) is disabled. Resolve missing registrations or unexpected state before proceeding. Keep the [Lab 3 monitoring option](../monitoring.tf) at its default of `false` for a new Lab 2 deployment. The deployed resources can incur Azure charges.
 
 | Starting point | Path |
 | --- | --- |
@@ -239,4 +239,6 @@ For future runs, verify both the application and configuration.
 
 Run `git status --short` to confirm the rename is reversed. Keep only sanitized outcomes and timestamps in documentation. Store any required evidence securely outside version control.
 
-**Cleanup scope.** Revoking one grant leaves the app and storage running. A full `terraform destroy` in this root affects **both labs**, including test data. Review a destroy plan and preserve any required data before an authorized teardown. A clean rebuild and full teardown were outside this test.
+**Cleanup scope.** Revoking one grant leaves the app and storage running. A full `terraform destroy` in this root affects every deployed lab, including test data and any Lab 3 workspace. Review a destroy plan and preserve any required data before an authorized teardown. A clean rebuild and full teardown were outside this test.
+
+**Continue to [Lab 3](lab-3.md).** Keep the app, both blobs and the restored Reader assignment. The next experiment compares timed reads with Azure's authorization decisions.
