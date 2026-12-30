@@ -1,0 +1,28 @@
+// Run in Log Analytics (KQL mode). Replace all placeholders and the example UTC times.
+// Use the same Activity Log window as role-change.kql and the original assignment GUID.
+let LabDataAccount = "<data-storage-account>";
+let LabPrincipal = "<system-assigned-object-id>";
+let RemovedGrant = "<removed-role-assignment-guid>";
+let Revoked = datetime(2025-01-01T12:00:00Z);
+let Restored = datetime(2025-01-01T12:05:00Z);
+StorageBlobLogs
+| where TimeGenerated >= Revoked and TimeGenerated < Restored
+| where AccountName == LabDataAccount and OperationName == "GetBlob"
+| where ObjectKey == strcat("/", LabDataAccount, "/allowed/test.txt")
+// Keep all callers. Give each log row a local number before expanding its policies.
+| order by TimeGenerated asc, CorrelationId asc
+| serialize LogRow = row_number()
+| extend Entries = case(isnull(array_length(AuthorizationDetails)), pack_array(AuthorizationDetails),
+                        array_length(AuthorizationDetails) == 0, dynamic([null]),
+                        AuthorizationDetails)
+| mv-expand with_itemindex=PolicyIndex Policy = Entries
+| extend GrantId = tostring(Policy.roleAssignmentId)
+| project LogRow, UTC = format_datetime(TimeGenerated, "yyyy-MM-dd HH:mm:ss.fffffff"),
+          StatusCode, StatusText, AuthenticationType,
+          Caller = case(isempty(RequesterObjectId), "Unknown",
+                        RequesterObjectId =~ LabPrincipal, "System identity", "Other"),
+          PolicyIndex, Decision = tostring(Policy.result), Reason = tostring(Policy.reason),
+          Grant = case(isempty(GrantId), "No ID recorded",
+                       GrantId =~ RemovedGrant or GrantId endswith strcat("/", RemovedGrant),
+                       "Removed assignment", "Other assignment")
+| order by LogRow asc, PolicyIndex asc

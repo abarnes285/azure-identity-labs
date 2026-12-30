@@ -44,3 +44,7 @@ override.tf
 *_override.tf
 override.tf.json
 *_override.tf.json
+
+# Lab 3 local monitor output and exported query results
+*.csv
+/AzureLabEvidence/
